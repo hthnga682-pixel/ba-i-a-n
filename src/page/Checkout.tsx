@@ -23,13 +23,23 @@ const Checkout: React.FC = () => {
     const newErrors: Record<string, string> = {};
     if (!formData.firstName.trim()) newErrors.firstName = 'Tên là bắt buộc';
     if (!formData.lastName.trim()) newErrors.lastName = 'Họ là bắt buộc';
+    if (!formData.country.trim()) newErrors.country = 'Quốc gia là bắt buộc';
     if (!formData.address.trim()) newErrors.address = 'Địa chỉ là bắt buộc';
+    if (!formData.city.trim()) newErrors.city = 'Tỉnh / Thành phố là bắt buộc';
+    if (!formData.postcode.trim()) newErrors.postcode = 'Mã bưu điện / ZIP là bắt buộc';
     
     const phoneRegex = /^\d{10,11}$/;
     if (!formData.phone.trim()) {
       newErrors.phone = 'Số điện thoại là bắt buộc';
     } else if (!phoneRegex.test(formData.phone.trim())) {
       newErrors.phone = 'Số điện thoại phải có 10-11 chữ số';
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!formData.email.trim()) {
+      newErrors.email = 'Email là bắt buộc';
+    } else if (!emailRegex.test(formData.email.trim())) {
+      newErrors.email = 'Email không hợp lệ';
     }
 
     setErrors(newErrors);
@@ -139,6 +149,7 @@ const Checkout: React.FC = () => {
                       value={formData.country} 
                       onChange={handleInputChange} 
                     />
+                    {errors.country && <span className="text-danger" style={{ color: 'red', fontSize: '13px' }}>{errors.country}</span>}
                   </div>
                   <div className="checkout__input">
                     <p>
@@ -165,6 +176,7 @@ const Checkout: React.FC = () => {
                       value={formData.city} 
                       onChange={handleInputChange} 
                     />
+                    {errors.city && <span className="text-danger" style={{ color: 'red', fontSize: '13px' }}>{errors.city}</span>}
                   </div>
                   <div className="checkout__input">
                     <p>
@@ -176,6 +188,7 @@ const Checkout: React.FC = () => {
                       value={formData.postcode} 
                       onChange={handleInputChange} 
                     />
+                    {errors.postcode && <span className="text-danger" style={{ color: 'red', fontSize: '13px' }}>{errors.postcode}</span>}
                   </div>
                   <div className="row">
                     <div className="col-lg-6">
@@ -203,6 +216,7 @@ const Checkout: React.FC = () => {
                           value={formData.email} 
                           onChange={handleInputChange} 
                         />
+                        {errors.email && <span className="text-danger" style={{ color: 'red', fontSize: '13px' }}>{errors.email}</span>}
                       </div>
                     </div>
                   </div>
